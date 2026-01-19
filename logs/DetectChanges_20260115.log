@@ -1,0 +1,89 @@
+2026-01-15 12:09:49,174 | INFO     | ==== AF attribute monitor started ====
+2026-01-15 12:09:49,181 | INFO     | Starting AF Diff
+2026-01-15 12:09:49,185 | INFO     | Snapshot: r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:09:49,188 | INFO     | New Data: r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:09:49,195 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:09:51,135 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:09:53,262 | INFO     | Snapshot attributes: {len(old_data)}
+2026-01-15 12:09:53,266 | INFO     | New attributes: {len(new_data)}
+2026-01-15 12:09:53,272 | ERROR    | An error occurred during execution.
+Traceback (most recent call last):
+  File "r:\AFScrape\DetectChanges.py", line 180, in <module>
+    main()
+    ~~~~^^
+  File "r:\AFScrape\DetectChanges.py", line 166, in main
+    result = diff_af_attribute_json(
+        snapshot_path= data_dir / "AF_01_08_Library.json",
+    ...<2 lines>...
+        output_dir= data_dir/ "changes"
+    )
+  File "r:\AFScrape\DetectChanges.py", line 109, in diff_af_attribute_json
+    print("Old Keys:", len(old_index.keys())[:10])
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^
+TypeError: 'int' object is not subscriptable
+2026-01-15 12:10:19,558 | INFO     | ==== AF attribute monitor started ====
+2026-01-15 12:10:19,569 | INFO     | Starting AF Diff
+2026-01-15 12:10:19,572 | INFO     | Snapshot: r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:10:19,575 | INFO     | New Data: r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:10:19,583 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:10:21,443 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:10:23,274 | INFO     | Snapshot attributes: {len(old_data)}
+2026-01-15 12:10:23,277 | INFO     | New attributes: {len(new_data)}
+2026-01-15 12:10:23,290 | INFO     | Diff results - Added 0, Removed 0, Modified 0, 
+2026-01-15 12:10:23,416 | INFO     | No changes detected in AF attributes.
+2026-01-15 12:11:00,885 | INFO     | ==== AF attribute monitor started ====
+2026-01-15 12:11:00,894 | INFO     | Starting AF Diff
+2026-01-15 12:11:00,896 | INFO     | Snapshot: r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:11:00,904 | INFO     | New Data: r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:11:00,911 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:11:02,797 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:11:04,494 | INFO     | Snapshot attributes: {len(old_data)}
+2026-01-15 12:11:04,497 | INFO     | New attributes: {len(new_data)}
+2026-01-15 12:11:04,504 | INFO     | Diff results - Added 0, Removed 0, Modified 0, 
+2026-01-15 12:11:04,616 | INFO     | No changes detected in AF attributes.
+2026-01-15 12:11:42,077 | INFO     | ==== AF attribute monitor started ====
+2026-01-15 12:11:42,083 | INFO     | Starting AF Diff
+2026-01-15 12:11:42,085 | INFO     | Snapshot: r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:11:42,087 | INFO     | New Data: r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:11:42,092 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:11:43,705 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:11:45,328 | INFO     | Snapshot attributes: {len(old_data)}
+2026-01-15 12:11:45,345 | INFO     | New attributes: {len(new_data)}
+2026-01-15 12:11:45,359 | INFO     | Diff results - Added 0, Removed 0, Modified 0, 
+2026-01-15 12:11:45,460 | INFO     | No changes detected in AF attributes.
+2026-01-15 12:13:12,703 | INFO     | ==== AF attribute monitor started ====
+2026-01-15 12:13:12,710 | INFO     | Starting AF Diff
+2026-01-15 12:13:12,712 | INFO     | Snapshot: r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:13:12,714 | INFO     | New Data: r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:13:12,719 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:13:14,486 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:13:16,237 | INFO     | Snapshot attributes: {len(old_data)}
+2026-01-15 12:13:16,240 | INFO     | New attributes: {len(new_data)}
+2026-01-15 12:13:16,246 | INFO     | Diff results - Added 0, Removed 0, Modified 1, 
+2026-01-15 12:13:16,448 | INFO     | Backed up snapshot to r:\AFScrape\backups\AF_01_08_Library_20260115_121316.json
+2026-01-15 12:13:21,336 | ERROR    | An error occurred during execution.
+Traceback (most recent call last):
+  File "r:\AFScrape\DetectChanges.py", line 181, in <module>
+    main()
+    ~~~~^^
+  File "r:\AFScrape\DetectChanges.py", line 167, in main
+    result = diff_af_attribute_json(
+        snapshot_path= data_dir / "AF_01_08_Library.json",
+    ...<2 lines>...
+        output_dir= data_dir/ "changes"
+    )
+  File "r:\AFScrape\DetectChanges.py", line 151, in diff_af_attribute_json
+    snapshot_path.write.text(
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'WindowsPath' object has no attribute 'write'. Did you mean: 'drive'?
+2026-01-15 12:22:59,971 | INFO     | ==== AF attribute monitor started ====
+2026-01-15 12:22:59,978 | INFO     | Starting AF Diff
+2026-01-15 12:22:59,981 | INFO     | Snapshot: r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:22:59,982 | INFO     | New Data: r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:22:59,988 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Library.json
+2026-01-15 12:23:01,671 | INFO     | Loading data from r:\AFScrape\data\AF_01_08_Scrape.json
+2026-01-15 12:23:03,711 | INFO     | Snapshot attributes: 2
+2026-01-15 12:23:03,713 | INFO     | New attributes: 2
+2026-01-15 12:23:03,720 | INFO     | Diff results - Added 0, Removed 0, Modified 1, 
+2026-01-15 12:23:03,904 | INFO     | Backed up snapshot to r:\AFScrape\backups\AF_01_08_Library_20260115_122303.json
+2026-01-15 12:23:12,292 | WARNING  | Changes detected in AF attributes.

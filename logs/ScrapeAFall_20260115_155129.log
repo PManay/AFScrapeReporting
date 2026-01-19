@@ -1,0 +1,81 @@
+2026-01-15 15:51:29,134 - INFO - =======Starting Scrape=======
+2026-01-15 15:51:29,493 - INFO - Fetching databases for server MICHGPI01 (F1RSTPv2weeHcU6fZcjUqPS8-wTUlDSEdQSTAx)
+2026-01-15 15:51:29,709 - INFO - Rescursively scraping db AF1-RES)
+2026-01-15 15:51:29,973 - INFO - Found 19 root elements
+2026-01-15 15:51:29,975 - INFO -  Walking element: \\MICHGPI01\AF1-RES\AN Utilities
+2026-01-15 15:51:30,432 - INFO -    Walking element: \\MICHGPI01\AF1-RES\AN Utilities\Boiler1
+2026-01-15 15:51:30,920 - INFO -    Walking element: \\MICHGPI01\AF1-RES\AN Utilities\Boiler2
+2026-01-15 15:51:31,359 - INFO -  Walking element: \\MICHGPI01\AF1-RES\CHG ServerRoom
+2026-01-15 15:51:31,841 - INFO -  Walking element: \\MICHGPI01\AF1-RES\Energy
+2026-01-15 15:51:32,284 - INFO -    Walking element: \\MICHGPI01\AF1-RES\Energy\Antioch
+2026-01-15 15:51:32,730 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Antioch\ANC1
+2026-01-15 15:51:33,151 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Antioch\ANC2
+2026-01-15 15:51:33,578 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Antioch\AND1
+2026-01-15 15:51:34,054 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Antioch\ANE-SHARED
+2026-01-15 15:51:34,472 - INFO -    Walking element: \\MICHGPI01\AF1-RES\Energy\Calhoun
+2026-01-15 15:51:34,887 - INFO -    Walking element: \\MICHGPI01\AF1-RES\Energy\Heat Exchangers
+2026-01-15 15:51:35,345 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Heat Exchangers\ANC1
+2026-01-15 15:51:35,851 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Heat Exchangers\ANC2
+2026-01-15 15:51:36,346 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Heat Exchangers\AND1
+2026-01-15 15:51:36,837 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Heat Exchangers\CAC1
+2026-01-15 15:51:37,334 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Heat Exchangers\PKD1
+2026-01-15 15:51:37,828 - INFO -    Walking element: \\MICHGPI01\AF1-RES\Energy\Industrial Park
+2026-01-15 15:51:38,274 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Industrial Park\PKD1
+2026-01-15 15:51:38,764 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Energy\Industrial Park\PKD3
+2026-01-15 15:51:39,222 - INFO -  Walking element: \\MICHGPI01\AF1-RES\Extrusion
+2026-01-15 15:51:39,683 - INFO -    Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch
+2026-01-15 15:51:40,150 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11
+2026-01-15 15:51:40,612 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS01
+2026-01-15 15:51:41,052 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS02
+2026-01-15 15:51:41,498 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS03
+2026-01-15 15:51:41,945 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS04
+2026-01-15 15:51:42,414 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS05
+2026-01-15 15:51:42,847 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS06
+2026-01-15 15:51:43,282 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS07
+2026-01-15 15:51:43,717 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX11\POS08
+2026-01-15 15:51:44,150 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12
+2026-01-15 15:51:44,661 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS01
+2026-01-15 15:51:45,101 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS02
+2026-01-15 15:51:45,545 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS03
+2026-01-15 15:51:45,993 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS04
+2026-01-15 15:51:46,434 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS05
+2026-01-15 15:51:46,884 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS06
+2026-01-15 15:51:47,317 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS07
+2026-01-15 15:51:47,750 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX12\POS08
+2026-01-15 15:51:48,185 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13
+2026-01-15 15:51:48,726 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS01
+2026-01-15 15:51:49,165 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS02
+2026-01-15 15:51:49,604 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS03
+2026-01-15 15:51:50,042 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS04
+2026-01-15 15:51:50,475 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS05
+2026-01-15 15:51:50,910 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS06
+2026-01-15 15:51:51,351 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS07
+2026-01-15 15:51:51,789 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX13\POS08
+2026-01-15 15:51:52,231 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15
+2026-01-15 15:51:52,706 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS01
+2026-01-15 15:51:53,150 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS02
+2026-01-15 15:51:53,584 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS03
+2026-01-15 15:51:54,016 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS04
+2026-01-15 15:51:54,445 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS05
+2026-01-15 15:51:54,880 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS06
+2026-01-15 15:51:55,312 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS07
+2026-01-15 15:51:55,742 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX15\POS08
+2026-01-15 15:51:56,206 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16
+2026-01-15 15:51:56,745 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS01
+2026-01-15 15:51:57,190 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS02
+2026-01-15 15:51:57,623 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS03
+2026-01-15 15:51:58,054 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS04
+2026-01-15 15:51:58,489 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS05
+2026-01-15 15:51:58,922 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS06
+2026-01-15 15:51:59,355 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS07
+2026-01-15 15:51:59,793 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX16\POS08
+2026-01-15 15:52:00,268 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17
+2026-01-15 15:52:00,798 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS01
+2026-01-15 15:52:01,246 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS02
+2026-01-15 15:52:01,684 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS03
+2026-01-15 15:52:02,130 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS04
+2026-01-15 15:52:02,574 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS05
+2026-01-15 15:52:03,008 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS06
+2026-01-15 15:52:03,439 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS07
+2026-01-15 15:52:03,876 - INFO -        Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX17\POS08
+2026-01-15 15:52:04,318 - INFO -      Walking element: \\MICHGPI01\AF1-RES\Extrusion\Antioch\AX18

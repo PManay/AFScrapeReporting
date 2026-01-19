@@ -1,0 +1,6 @@
+2026-01-16 13:40:44,651 - INFO - =======Starting Scrape=======
+2026-01-16 13:40:44,906 - INFO - Fetching databases for server MICHGPI01 (F1RSTPv2weeHcU6fZcjUqPS8-wTUlDSEdQSTAx)
+2026-01-16 13:40:45,116 - INFO - Rescursively scraping db AF1-RES)
+2026-01-16 13:40:45,447 - INFO - Found 19 root elements
+2026-01-16 13:40:45,448 - INFO -  Walking element: \\MICHGPI01\AF1-RES\AN Utilities
+2026-01-16 13:40:45,884 - INFO -    Walking element: \\MICHGPI01\AF1-RES\AN Utilities\Boiler1

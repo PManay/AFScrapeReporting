@@ -1,0 +1,22 @@
+2026-01-16 16:08:27,951 - INFO - =======Starting Scrape=======
+2026-01-16 16:08:28,209 - INFO - Fetching databases for server MICHGPI01 (F1RSTPv2weeHcU6fZcjUqPS8-wTUlDSEdQSTAx)
+2026-01-16 16:08:28,419 - INFO - Rescursively scraping ONLY TEST db DEV01)
+2026-01-16 16:08:28,629 - INFO - Found 2 root elements
+2026-01-16 16:08:28,630 - INFO -  Walking element: \\MICHGPI01\DEV01\Reporting
+2026-01-16 16:08:29,047 - INFO -    Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01
+2026-01-16 16:08:29,466 - INFO -      Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02
+2026-01-16 16:08:29,884 - INFO -        Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03
+2026-01-16 16:08:30,302 - INFO -          Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03\Report04
+2026-01-16 16:08:30,720 - INFO -            Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03\Report04\Reporting05
+2026-01-16 16:08:31,139 - INFO -              Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03\Report04\Reporting05\Reporting06
+2026-01-16 16:08:31,557 - INFO -                Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03\Report04\Reporting05\Reporting06\Reporting07
+2026-01-16 16:08:31,974 - INFO -                  Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03\Report04\Reporting05\Reporting06\Reporting07\Reporting08
+2026-01-16 16:08:32,392 - INFO -                    Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03\Report04\Reporting05\Reporting06\Reporting07\Reporting08\Reporting09
+2026-01-16 16:08:32,808 - INFO -                      Walking element: \\MICHGPI01\DEV01\Reporting\Reporting01\Reporting02\Reporting03\Report04\Reporting05\Reporting06\Reporting07\Reporting08\Reporting09\Reporting10
+2026-01-16 16:08:33,226 - INFO -    Walking element: \\MICHGPI01\DEV01\Reporting\Resilient
+2026-01-16 16:08:33,642 - INFO -      Walking element: \\MICHGPI01\DEV01\Reporting\Resilient\BoxUseCounts
+2026-01-16 16:08:34,167 - INFO -  Walking element: \\MICHGPI01\DEV01\Time and Shift Data
+2026-01-16 16:08:34,581 - INFO - Total Elements fetched: 14
+2026-01-16 16:08:34,582 - INFO - Fetching databases for server MICHGPI08 (F1RSkUmO6zXZGkO4lSTYGYya_QTUlDSEdQSTA4)
+2026-01-16 16:08:34,804 - INFO - Saved 2 servers to e:\pm\pmscript_testing\AFScrape\data\AF_01_08_dev.json
+2026-01-16 16:08:34,804 - INFO - =======Scrape Completed=======
