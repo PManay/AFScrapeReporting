@@ -1,0 +1,7 @@
+__pycache__/
+.pyc
+.venv_dev/
+.venv_prod/
+.env
+.envs/*.env
+logs
