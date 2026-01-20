@@ -22,7 +22,7 @@ pypath = Path(__file__).parent
 log_dir = pypath / "logs"
 
 
-data_dir = pypath  / "data"
+data_dir = base_dir  / "data"
 
 logfile = log_dir / f"ScrapeAFall_{datetime.now():%Y%m%d_%H%M%S}.log"
 outputfile = data_dir / "AF_01_08_new.json"

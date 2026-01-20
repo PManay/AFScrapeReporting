@@ -7,11 +7,12 @@ import shutil
 from datetime import datetime
 import urllib3
 
-base_dir = Path(__file__).parent
+base_dir = Path(__file__).parent.parent.parent
+pypath = Path(__file__).parent
 
 
 def setup_logging(
-    log_dir= base_dir / "logs",
+    log_dir= pypath / "logs",
     log_name="DetectChanges"
 ):
     log_dir = Path(log_dir)

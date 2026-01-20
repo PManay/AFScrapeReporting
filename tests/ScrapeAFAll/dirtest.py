@@ -8,7 +8,7 @@ pypath = Path(__file__).parent
 log_dir = pypath / "logs"
 
 
-data_dir = pypath  / "data"
+data_dir = base_dir  / "data"
 
 if base_dir.exists():
     print("base_dir exists:", base_dir)
