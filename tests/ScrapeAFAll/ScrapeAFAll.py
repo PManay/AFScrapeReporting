@@ -8,21 +8,24 @@ from collections import defaultdict
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from pathlib import Path
+from dotenv import load_dotenv
+import os
 
 
 PIWEBAPI = "https://michgpics01/piwebapi"
-base_dir = Path(__file__).parent
+TARGET_DB_NAME = "DEV01"
 
-log_dir = base_dir / "logs"
-log_dir.mkdir(exist_ok=True)
 
-data_dir = base_dir / "data"
-data_dir.mkdir(exist_ok=True)
+base_dir = Path(__file__).parent.parent.parent
+pypath = Path(__file__).parent
+
+log_dir = pypath / "logs"
+
+
+data_dir = pypath  / "data"
 
 logfile = log_dir / f"ScrapeAFall_{datetime.now():%Y%m%d_%H%M%S}.log"
 outputfile = data_dir / "AF_01_08_new.json"
-
-
 
 req_delay = 0.2
 req_to = 30
@@ -67,7 +70,7 @@ def extract_fields(obj):
         "Description": obj.get("Description"),
         "Type": obj.get("Type"),
         "DataReferencePlugIn": obj.get("DataReferencePlugIn"),
-        "Links": obj.get("Links")
+        "Links": obj.get("Links,{}")
         }   
 
 def getdbroot(db_webid):
@@ -206,8 +209,11 @@ def get_dbs(server_webid):
     result = []
 
     for db in dbs:
+        if db.get("Name") != TARGET_DB_NAME:
+            continue
+
         db_data = extract_fields(db)
-        logger.info(f"Rescursively scraping db {db_data['Name']})")
+        logger.info(f"Rescursively scraping ONLY TEST db {db_data['Name']})")
 
         elements = get_all_elem_recur(db["WebId"])
         db_data["Elements"] = elements

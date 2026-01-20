@@ -5,3 +5,10 @@ __pycache__/
 .env
 .envs/*.env
 logs
+__pycache__/
+*.pyc
+venv_dev/
+venv_prod/
+*.env
+envs/*.env
+logs/
