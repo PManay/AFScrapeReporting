@@ -167,7 +167,7 @@ def main():
 
     result = diff_af_attribute_json(
         snapshot_path= data_dir / "AF_01_08_Library.json",
-        new_path= data_dir / "AF_01_08_Scrape.json",
+        new_path= data_dir / "AF_01_08_new.json",
         backup_dir=base_dir / "backups",
         output_dir= data_dir/ "changes"
     )
