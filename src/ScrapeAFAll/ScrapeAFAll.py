@@ -13,7 +13,7 @@ import os
 
 
 PIWEBAPI = "https://michgpics01/piwebapi"
-TARGET_DB_NAME = "DEV01"
+TARGET_DB_NAME = "AF1-RES"
 
 
 base_dir = Path(__file__).parent.parent.parent
