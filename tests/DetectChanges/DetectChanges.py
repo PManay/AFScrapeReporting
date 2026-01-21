@@ -5,10 +5,28 @@ import logging
 import os
 import shutil
 from datetime import datetime
-import urllib3
+
+
+
+
+PIWEBAPI = "https://michgpics01/piwebapi"
+TARGET_DB_NAME = "DEV01"
+
 
 base_dir = Path(__file__).parent.parent.parent
 pypath = Path(__file__).parent
+
+log_dir = pypath / "logs"
+
+
+data_dir = base_dir  / "data"
+
+logfile = log_dir / f"ScrapeAFall_{datetime.now():%Y%m%d_%H%M%S}.log"
+outputfile = data_dir / "AF_01_08_new.json"
+
+req_delay = 0.2
+req_to = 30
+max_elem = 100000
 
 
 def setup_logging(
