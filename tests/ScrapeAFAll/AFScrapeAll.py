@@ -15,8 +15,8 @@ from threading import local
 
 #>>>>>>>>>>>>>>>CONFIGS
 PIWEBAPI = "https://michgpics01/piwebapi"
-TARGET_DB_NAME = "DEV01"
-MAX_WORKERS = 3
+TARGET_DB_NAME = "AF1-RES"
+MAX_WORKERS =5
 
 REQ_DELAY = 0.2
 REQ_TO = 30
@@ -37,13 +37,7 @@ full_output_path = os.path.join(data_dir, outputfile)
 # Disable SSL warnings if using self-signed certs
 requests.packages.urllib3.disable_warnings()
 
-#>>>>>>>>>>>>>>>logging
-logging.basicConfig(
-   filename=logfile,
-    level=logging.INFO, 
-    format='%(asctime)s - %(levelname)s - %(message)s'
-    )
-logger = logging.getLogger(__name__)
+
 
 #>>>>>>>>>>>>>>>local session
 _thread_local = local()
@@ -101,7 +95,7 @@ def walk_elements(elem, results, depth=0):
     if not elem_webid or not elem_path:
        return
     
-    logger.info(f"{'  '*depth} Walking element: {elem_path}")
+    logging.info(f"{'  '*depth} Walking element: {elem_path}")
 
     #store element
     elem_record = extract_fields(elem)
@@ -114,7 +108,7 @@ def walk_elements(elem, results, depth=0):
         child_data = rate_limited_get(child_url)
         children = child_data.get("Items") or []
     except requests.HTTPError:
-        logger.error(f"Failed to fetch child elements for {elem_path}")
+        logging.error(f"Failed to fetch child elements for {elem_path}")
         return
     
     #recurse! recurse! (sung to the tune of the cha cha shuffle "Reverse! Reverse! (Reverse, reverse) Reverse! Reverse! (Reverse, reverse)")
@@ -125,12 +119,12 @@ def get_all_elem_recur(db_webid):
     results = []
     roots = get_db_root_elements(db_webid)
     
-    logger.info(f"Found {len(roots)} root elements")
+    logging.info(f"Found {len(roots)} root elements")
 
     for root in roots:
         walk_elements(root, results)
 
-    logger.info(f"Total Elements fetched: {len(results)}")
+    logging.info(f"Total Elements fetched: {len(results)}")
     return results
 
 #>>>>>>>>>>>>>>>fetch attributes with multithreading
@@ -140,21 +134,21 @@ def fetch_attributes_for_elements(elem):
     elem_path = elem.get("Path")
 
     if not elem_webid or not elem_path:
-        logger.warning(f"Skipping element with missing path or webid: {elem}.")
+        logging.warning(f"Skipping element with missing path or webid: {elem}.")
         return elem_webid, []
 
     url = f"{PIWEBAPI}/elements/{elem_webid}/attributes"
     params = {'searchFullHierarchy': 'true', 'maxCount': 10000}
 
     try:
-        logger.info(f"Fetching attributes for element {elem_path}")
+        logging.info(f"Fetching attributes for element {elem_path}")
         data = rate_limited_get(url, params=params)
         attributes = [extract_fields(a) for a in data.get("Items", [])]
-        logger.info(f"Fetched {len(attributes)} attributes for element {elem_path}")
+        logging.info(f"Fetched {len(attributes)} attributes for element {elem_path}")
         return elem_webid, attributes
 
     except requests.HTTPError as e:
-        logger.error(f"Failed to fetch attributes for element {elem_path}: {e}")
+        logging.error(f"Failed to fetch attributes for element {elem_path}: {e}")
         return elem_webid, []
 
 def fetch_all_attributes(elements):
@@ -171,9 +165,11 @@ def fetch_all_attributes(elements):
             attr_map[elem_webid].extend(attrs)
 
             if i % 100 == 0:
-                logger.info(f"Fetched attributes for {i}/{len(elements)} elements")
+                logging.info(f"Fetched attributes for {i}/{len(elements)} elements")
 
     return attr_map
+
+
 
 #>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>get dbs
 def get_dbs(server_webid):
@@ -185,18 +181,26 @@ def get_dbs(server_webid):
 
 
     for db in dbs:
-        logger.info(f"Checking DB {db.get('Name')} for target match")
+        logging.info(f"Checking DB {db.get('Name')} for target match")
         if db.get("Name") != TARGET_DB_NAME:
-            logger.info(
+            logging.info(
                 f"DB compare: '{db.get('Name')}' == '{TARGET_DB_NAME}' -> "
                 f"{db.get('Name') == TARGET_DB_NAME}"
             )
             continue
 
         db_data = extract_fields(db)
-        logger.info(f"Rescursively scraping ONLY TEST db {db_data['Name']})")
+        logging.info(f"Rescursively scraping ONLY TEST db {db_data['Name']})")
 
         elements = get_all_elem_recur(db["WebId"])
+        attr_map = fetch_all_attributes(elements)
+
+        for elem in elements:
+            elem["Attribute"] = attr_map.get(elem.get("WebId"), [])
+        
+        total_attrs = sum(len(e["Attributes"]) for e in elements)
+        print(f"Attached {total_attrs} attributes to {len(elements)} elements")
+        
         db_data["Elements"] = elements
 
         result.append(db_data)
@@ -211,7 +215,7 @@ def get_servers():
 
     for server in servers:
         server_data = extract_fields(server)
-        logger.info(f"Fetching databases for server {server_data['Name']} ({server_data['WebId']})")
+        logging.info(f"Fetching databases for server {server_data['Name']} ({server_data['WebId']})")
         server_data["Databases"] = get_dbs(server["WebId"])
         result.append(server_data)
 
@@ -219,14 +223,23 @@ def get_servers():
 
 
 #output json
+def scrape_af():
+    """
+    Scrape PI AF and return server data as a Python object
+    """
+    logging.info("Starting AF scrape")
+    result = get_servers()
+    logging.info(f"Scrape complete: {len(result)} servers found")
+    return result
+    
 if __name__ == "__main__":
-    
-    logger.info("=======Starting Scrape=======")
 
-    servers = get_servers()
+    log_dir.mkdir(parents=True, exist_ok=True)
+    data_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(full_output_path, "w") as f:
-        json.dump(servers, f, indent=2)
-    
-        logger.info(f"Saved {len(servers)} servers to {outputfile}")
-    logger.info("=======Scrape Completed=======")
+    logging.info("=======Starting Scrape=======")
+
+    with open(outputfile, "w") as f:
+        json.dump(scrape_af(), f, indent=2)
+
+    logging.info("=======Scrape Completed=======")

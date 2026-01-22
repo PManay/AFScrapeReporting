@@ -7,8 +7,6 @@ import shutil
 from datetime import datetime
 
 
-
-
 PIWEBAPI = "https://michgpics01/piwebapi"
 TARGET_DB_NAME = "DEV01"
 
@@ -29,26 +27,9 @@ req_to = 30
 max_elem = 100000
 
 
-def setup_logging(
-    log_dir= pypath / "logs",
-    log_name="DetectChanges"
-):
-    log_dir = Path(log_dir)
-    log_dir.mkdir(parents=True, exist_ok=True)
 
-    ts = datetime.now().strftime("%Y%m%d")
-    log_file = log_dir / f"{log_name}_{ts}.log"
+logging.info("==== AF attribute monitor started ====")
 
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)-8s | %(message)s",
-        handlers=[
-            logging.FileHandler(log_file),
-            logging.StreamHandler()
-        ]
-    )
-
-    logging.info("==== AF attribute monitor started ====")
 
 def diff_af_attribute_json(
         snapshot_path,
@@ -70,10 +51,14 @@ def diff_af_attribute_json(
     logging.info(f"Snapshot: {snapshot_path}")
     logging.info(f"New Data: {new_path}")
 
+    
+
     def load(path):
         path =Path(path)
         if not path.exists():
             raise FileNotFoundError(f"File not found: {path.resolve()}")
+        if path.stat().st_size == 0:
+            raise ValueError(f"JSON file is empty: {path}")
         logging.info(f"Loading data from {path}")
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -87,16 +72,16 @@ def diff_af_attribute_json(
         parts = []
         for field in key_fields:
             val = obj.get(field, "")
-            print(val)
+            logging.debug(val)
             if normalize_paths and "path" in field.lower():
                 val = val.replace("/", "\\").lower().strip()
             parts.append(str(val))
         return "|".join(parts)
-    
+
     old_data = load(snapshot_path)
     new_data = load(new_path)
 
-    logging.info(f"Snapshot attributes: {len(old_data)}")
+    logging.info(f"Snapshot attriabutes: {len(old_data)}")
     logging.info(f"New attributes: {len(new_data)}")
 
     old_index = {make_key(a): a for a in old_data}
@@ -178,8 +163,7 @@ def diff_af_attribute_json(
         "changed": changed
 }
 
-def main():
-    setup_logging()
+def detect():
     data_dir = base_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
@@ -197,7 +181,7 @@ def main():
     
 if __name__ == "__main__":
     try:
-        main()
+        detect()
     except Exception:
         logging.exception("An error occurred during execution.")
         raise
