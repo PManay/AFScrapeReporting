@@ -5,31 +5,31 @@ import logging
 import os
 import shutil
 from datetime import datetime
-import urllib3
-
-base_dir = Path(__file__).parent
 
 
-def setup_logging(
-    log_dir= base_dir / "logs",
-    log_name="DetectChanges"
-):
-    log_dir = Path(log_dir)
-    log_dir.mkdir(parents=True, exist_ok=True)
+PIWEBAPI = "https://michgpics01/piwebapi"
+TARGET_DB_NAME = "DEV01"
 
-    ts = datetime.now().strftime("%Y%m%d")
-    log_file = log_dir / f"{log_name}_{ts}.log"
 
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)-8s | %(message)s",
-        handlers=[
-            logging.FileHandler(log_file),
-            logging.StreamHandler()
-        ]
-    )
+base_dir = Path(__file__).parent.parent.parent
+pypath = Path(__file__).parent
 
-    logging.info("==== AF attribute monitor started ====")
+log_dir = pypath / "logs"
+
+
+data_dir = base_dir  / "data"
+
+logfile = log_dir / f"ScrapeAFall_{datetime.now():%Y%m%d_%H%M%S}.log"
+outputfile = data_dir / "AF_01_08_new.json"
+
+req_delay = 0.2
+req_to = 30
+max_elem = 100000
+
+
+
+logging.info("==== AF attribute monitor started ====")
+
 
 def diff_af_attribute_json(
         snapshot_path,
@@ -51,10 +51,14 @@ def diff_af_attribute_json(
     logging.info(f"Snapshot: {snapshot_path}")
     logging.info(f"New Data: {new_path}")
 
+    
+
     def load(path):
         path =Path(path)
         if not path.exists():
             raise FileNotFoundError(f"File not found: {path.resolve()}")
+        if path.stat().st_size == 0:
+            raise ValueError(f"JSON file is empty: {path}")
         logging.info(f"Loading data from {path}")
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -68,16 +72,16 @@ def diff_af_attribute_json(
         parts = []
         for field in key_fields:
             val = obj.get(field, "")
-            print(val)
+            logging.debug(val)
             if normalize_paths and "path" in field.lower():
                 val = val.replace("/", "\\").lower().strip()
             parts.append(str(val))
         return "|".join(parts)
-    
+
     old_data = load(snapshot_path)
     new_data = load(new_path)
 
-    logging.info(f"Snapshot attributes: {len(old_data)}")
+    logging.info(f"Snapshot attriabutes: {len(old_data)}")
     logging.info(f"New attributes: {len(new_data)}")
 
     old_index = {make_key(a): a for a in old_data}
@@ -159,14 +163,13 @@ def diff_af_attribute_json(
         "changed": changed
 }
 
-def main():
-    setup_logging()
+def detect():
     data_dir = base_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
     result = diff_af_attribute_json(
         snapshot_path= data_dir / "AF_01_08_Library.json",
-        new_path= data_dir / "AF_01_08_Scrape.json",
+        new_path= data_dir / "AF_01_08_new.json",
         backup_dir=base_dir / "backups",
         output_dir= data_dir/ "changes"
     )
@@ -178,7 +181,7 @@ def main():
     
 if __name__ == "__main__":
     try:
-        main()
+        detect()
     except Exception:
         logging.exception("An error occurred during execution.")
         raise

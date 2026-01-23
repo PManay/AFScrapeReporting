@@ -5,13 +5,12 @@ from datetime import datetime
 
 
 DATA_DIR = Path("data")
-NEW_FILE = DATA_DIR / "AF_01_08_new.json"
-BASE_DIR = Path(__file__).parent.parent.parent
+BASE_DIR = Path(__file__).parent.parent
+NEW_FILE = BASE_DIR / DATA_DIR / "AF_01_08_new.json"
 pypath = Path(__file__).parent
 
 LOG_DIR = pypath / "logs"
 LOG_DIR.mkdir(exist_ok=True)
-
 
 #>>>>>>>>>>>>>>>logging
 logfile = LOG_DIR / f"ScrapeAFall_{datetime.now():%Y%m%d_%H%M%S}.log"

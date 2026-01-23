@@ -1,0 +1,14 @@
+Task Scheduler Fields
+
+development 
+E:\pm\AFScrape\venv_dev\Scripts\python.exe
+E:\pm\AFScrape\tests\runAFpipe.py
+E:\pm\AFScrape\tests\
+
+
+
+production:
+E:\pm\AFScrape\venv_prod\Scripts\python.exe
+E:\pm\AFScrape\src\runAFpipe.py prod
+E:\pm\AFScrape\src\
+
