@@ -3,20 +3,14 @@ from pathlib import Path
 import logging
 from datetime import datetime
 
-BASE_DIR = Path(__file__).parent.parent.parent
-pypath = Path(__file__).parent
-DATA_DIR = Path("AFScrape/data")
-NEW_FILE = BASE_DIR / DATA_DIR / "AF_01_08_new.json"
 
+DATA_DIR = Path("data")
+BASE_DIR = Path(__file__).parent.parent
+NEW_FILE = BASE_DIR / DATA_DIR / "AF_01_08_new.json"
+pypath = Path(__file__).parent
 
 LOG_DIR = pypath / "logs"
 LOG_DIR.mkdir(exist_ok=True)
-
-print(DATA_DIR)
-print(NEW_FILE)
-print(BASE_DIR)
-print(f"{pypath}")
-print(LOG_DIR)
 
 #>>>>>>>>>>>>>>>logging
 logfile = LOG_DIR / f"ScrapeAFall_{datetime.now():%Y%m%d_%H%M%S}.log"

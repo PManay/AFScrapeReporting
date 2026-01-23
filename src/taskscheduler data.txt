@@ -8,7 +8,7 @@ E:\pm\AFScrape\tests\
 
 
 production:
-E:\pm\AFScrape\venv_prod\Scripts\python.exe
+E:\pm\AFScrape\src\venv_prod\Scripts\python.exe
 E:\pm\AFScrape\src\runAFpipe.py prod
-E:\pm\AFScrape\src\
+E:\pm\AFScrape\src
 
