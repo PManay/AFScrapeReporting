@@ -14,7 +14,7 @@ from threading import local
 
 #>>>>>>>>>>>>>>>CONFIGS
 PIWEBAPI = "https://michgpics01/piwebapi"
-TARGET_DB_NAME = "DEV01"
+TARGET_DB_NAME = "AF1-RES"
 MAX_WORKERS =5
 
 REQ_DELAY = 0.2
