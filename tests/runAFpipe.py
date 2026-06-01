@@ -21,7 +21,7 @@ logging.basicConfig(
     )
 logger = logging.getLogger(__name__)
 
-from ScrapeAFAll.AFScrapeAll import scrape_af
+from ScrapeAFRep.AFScrapeRep import scrape_af
 from DetectChanges.DetectChanges import detect
 
 

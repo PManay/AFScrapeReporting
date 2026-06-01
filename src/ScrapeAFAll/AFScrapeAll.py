@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import local
 
 #>>>>>>>>>>>>>>>CONFIGS
-PIWEBAPI = "https://michgpics01/piwebapi"
+PIWEBAPI = "https://michgpi01t/piwebapi"
 TARGET_DB_NAME = "AF1-RES"
 MAX_WORKERS =5
 

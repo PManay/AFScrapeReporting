@@ -7,6 +7,7 @@ from datetime import datetime
 DATA_DIR = Path("data")
 BASE_DIR = Path(__file__).parent.parent
 NEW_FILE = BASE_DIR / DATA_DIR / "AF_01_08_new.json"
+print (f"NEW_FILE = {NEW_FILE}")
 pypath = Path(__file__).parent
 
 LOG_DIR = pypath / "logs"
