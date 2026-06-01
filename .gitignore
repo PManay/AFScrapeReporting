@@ -12,3 +12,4 @@ venv_prod/
 *.env
 envs/*.env
 logs/
+data/
