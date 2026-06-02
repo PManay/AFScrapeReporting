@@ -13,3 +13,4 @@ venv_prod/
 envs/*.env
 logs/
 data/
+backups/

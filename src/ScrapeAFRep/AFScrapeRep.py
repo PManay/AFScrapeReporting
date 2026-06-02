@@ -8,13 +8,15 @@ from collections import defaultdict
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from pathlib import Path
+from dotenv import load_dotenv
 import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import local
 
 #>>>>>>>>>>>>>>>CONFIGS
-PIWEBAPI = "https://michgpi01t/piwebapi"
+PIWEBAPI = "https://michgpics01/piwebapi"
 TARGET_DB_NAME = "AF1-RES"
+TARGET_ELEM=r"Reporting"
 MAX_WORKERS =5
 
 REQ_DELAY = 0.2
@@ -191,7 +193,12 @@ def get_dbs(server_webid):
         db_data = extract_fields(db)
         logging.info(f"Rescursively scraping ONLY TEST db {db_data['Name']})")
 
-        elements = get_all_elem_recur(db["WebId"])
+        target_path = fr"\\michgpi01\{TARGET_DB_NAME}\{TARGET_ELEM}"
+        target_elem_obj = rate_limited_get(f"{PIWEBAPI}/elements", params={"path": target_path})
+
+        elements = []
+        walk_elements(target_elem_obj, elements)
+
         attr_map = fetch_all_attributes(elements)
 
         for elem in elements:
